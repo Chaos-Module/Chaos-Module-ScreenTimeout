@@ -33,6 +33,7 @@ int main(void) {
   milliseconds=0;render();assert(!strcmp(rows[0].value,"不可用"));
   unsigned before=reads;host.size=offsetof(cube_host_v1,get_screen_timeout_ms);
   render();assert(reads==before && !strcmp(rows[0].value,"不可用"));
+  ui.configure_page=NULL;render();assert(count==4 && rows[0].action==6);
   ui.file.file.directory.ui.size=sizeof(cube_ui_v1);render();
   assert(count==4 && rows[0].action==6 && !strcmp(rows[1].title,"当前值"));
   assert(cube_plugin.deactivate()==0 && cube_plugin.render(0,&ui.file.file.directory.ui)<0);

@@ -22,10 +22,15 @@ static void seconds_text(char output[12], uint32_t ms) {
 static int32_t render(uint32_t page, const cube_ui_v1 *ui) {
   if (!host || page || !ui || ui->abi != CUBE_ABI_V1 || ui->size < sizeof(*ui) || !ui->row)
     return -22;
+  int configured = 0;
   if (ui->size >= sizeof(cube_page_layout_ui_v1)) {
     const cube_page_layout_ui_v1 *layout = (const cube_page_layout_ui_v1 *)ui;
-    if (layout->configure_page && layout->configure_page(ui->owner, 14, 6) < 0) return -22;
-  } else {
+    if (layout->configure_page) {
+      if (layout->configure_page(ui->owner, 14, 6) < 0) return -22;
+      configured = 1;
+    }
+  }
+  if (!configured) {
     /* Older hosts retain their default header position; only add the top gap. */
     ui->row(ui->parent, "", NULL, 6, CUBE_ROW_INFO | CUBE_ROW_GAP);
   }
